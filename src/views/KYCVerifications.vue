@@ -42,19 +42,19 @@
                 <div>
                   <p class="text-sm font-medium text-gray-700 mb-2">Front Image</p>
                   <img 
-                    :src="`http://localhost:5000/uploads/kyc/${kyc.document_front_image}`" 
+                    :src="`${backendUrl}/uploads/kyc/${kyc.document_front_image}`" 
                     alt="Front"
                     class="w-full h-48 object-cover rounded-lg border cursor-pointer hover:opacity-75 transition"
-                    @click="openImage(`http://localhost:5000/uploads/kyc/${kyc.document_front_image}`)"
+                    @click="openImage(`${backendUrl}/uploads/kyc/${kyc.document_front_image}`)"
                   />
                 </div>
                 <div v-if="kyc.document_back_image">
                   <p class="text-sm font-medium text-gray-700 mb-2">Back Image</p>
                   <img 
-                    :src="`http://localhost:5000/uploads/kyc/${kyc.document_back_image}`" 
+                    :src="`${backendUrl}/uploads/kyc/${kyc.document_back_image}`" 
                     alt="Back"
                     class="w-full h-48 object-cover rounded-lg border cursor-pointer hover:opacity-75 transition"
-                    @click="openImage(`http://localhost:5000/uploads/kyc/${kyc.document_back_image}`)"
+                    @click="openImage(`${backendUrl}/uploads/kyc/${kyc.document_back_image}`)"
                   />
                 </div>
               </div>
@@ -262,12 +262,14 @@ export default {
   components: { Sidebar, Header },
   setup() {
     const kycList = ref([]);
+    const backendUrl = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:5000';
     const declineModal = ref(false);
     const selectedKYCId = ref(null);
     const declineReason = ref('');
     const lightboxImage = ref(null);
     const profileModal = ref(false);
     const selectedUser = ref(null);
+
 
     const loadKYC = async () => {
       try {
@@ -384,6 +386,7 @@ export default {
 
     return {
       kycList,
+      backendUrl,
       declineModal,
       declineReason,
       lightboxImage,
