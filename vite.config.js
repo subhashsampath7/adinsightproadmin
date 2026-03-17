@@ -3,7 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import path from 'path'
 
 export default defineConfig({
-    base: '/admin/', // Use hosting path as base
+    base: '/', // Use hosting path as base
     plugins: [vue()],
     resolve: {
         alias: {
